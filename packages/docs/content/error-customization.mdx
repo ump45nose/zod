@@ -330,8 +330,8 @@ To lazily load a locale, consider dynamic imports:
 ```ts
 import * as z from "zod";
 
-async function loadLocale(locale: string) {
-  const { default: locale } = await import(`zod/v4/locales/${locale}.js`);
+async function loadLocale(code: string) {
+  const { default: locale } = await import(`zod/v4/locales/${code}.js`);
   z.config(locale());
 };
 
