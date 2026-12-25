@@ -109,6 +109,14 @@ test("z.stringFormat", () => {
   );
 });
 
+test("z.stringFormat resets lastIndex on global and sticky regexes", () => {
+  for (const regex of [/a/g, /a/y]) {
+    const schema = z.stringFormat("has-a", regex);
+    for (let i = 0; i < 4; i++) expect(schema.safeParse("a").success).toBe(true);
+    expect(schema.safeParse("b").success).toBe(false);
+  }
+});
+
 test("z.stringFormat with a RegExp from another realm", () => {
   const foreign = runInNewContext("/^cat$/") as RegExp;
   expect(foreign).not.toBeInstanceOf(RegExp);
